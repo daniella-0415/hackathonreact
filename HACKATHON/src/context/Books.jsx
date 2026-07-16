@@ -1,12 +1,11 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 
-export const BooksContext = createContext();
+const BooksContext = createContext();
 
-export const BooksProvider = ({ children }) => {
+export function BooksProvider({ children }) {
   const [books, setBooks] = useState([]);
-  const API_URL = 'http://localhost:3000/api/books';
-
+const API_URL = 'http://localhost:3000/books';
   const fetchBooks = async () => {
     try {
       const response = await axios.get(API_URL);
@@ -49,5 +48,13 @@ export const BooksProvider = ({ children }) => {
     }
   };
 
+  return (
+    <BooksContext.Provider value={{ books, createBook, updateBook, deleteBook }}>
+      {children}
+    </BooksContext.Provider>
+  );
+}
 
-};
+export function useBooks() {
+  return useContext(BooksContext);
+}
